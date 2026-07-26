@@ -27,6 +27,30 @@ conda install numba
 pip install PySDM PySDM-examples
 ```
 
+### 動作確認済みバージョン（Apple Silicon / arm64）
+
+| パッケージ | バージョン |
+|---|---|
+| Python | 3.11.15 |
+| numba | 0.66.0 |
+| numpy | 2.4.6 |
+| PySDM | 2.131 |
+| PySDM-examples | 2.131 |
+
+`notebooks/00_env_check.ipynb` を実行し、以下を確認済み。
+
+- CPU (Numba) バックエンドのimportおよびビルドが成功する
+- 付属サンプル `PySDM_examples.Arabas_and_Shima_2017`（parcelモデル）が完走し、
+  相対湿度が過飽和側（RH > 1.0）に達する物理的に妥当な結果が得られる
+
+Jupyterでこの環境をカーネルとして使う場合は以下を実行する。
+
+```bash
+conda activate pysdm
+pip install ipykernel
+python -m ipykernel install --user --name pysdm --display-name pysdm
+```
+
 ## 実行できる範囲の目安
 
 - box / parcelモデル、Jupyter notebookのサンプル程度: 手元のMacBook Proで快適に動く。
@@ -34,4 +58,5 @@ pip install PySDM PySDM-examples
 
 ## ステータス
 
-2026-07-15 新規作成。環境構築・動作確認はこれから。
+2026-07-15 新規作成。
+2026-07-26 pysdm conda環境を構築し、動作確認済み（詳細は上記「動作確認済みバージョン」を参照）。

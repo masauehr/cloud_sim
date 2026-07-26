@@ -22,6 +22,14 @@ pip install PySDM PySDM-examples
 
 詳細・注意点は [MANUAL.md](MANUAL.md) を参照。
 
+### 動作確認
+
+`notebooks/00_env_check.ipynb` で以下を確認済み（Apple Silicon / macOS, CPU-Numbaバックエンド）。
+
+- PySDM 2.131 / numba 0.66.0 / numpy 2.4.6 の組み合わせでimport可能
+- 付属サンプル `Arabas_and_Shima_2017`（parcelモデル）が完走し、物理的に妥当なRH推移が得られる
+- ARM64特有の `Disabling Numba threading due to ARM64 CPU` 警告は既知の仕様で問題なし
+
 ## ディレクトリ構成
 
 ```
@@ -34,4 +42,5 @@ cloud_sim/
 
 ## ステータス
 
-2026-07-15 新規作成。環境構築・動作確認はこれから。
+2026-07-15 新規作成。
+2026-07-26 pysdm conda環境（Python 3.11 / numba 0.66.0 / PySDM 2.131）を構築し、`notebooks/00_env_check.ipynb` で動作確認済み。
